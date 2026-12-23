@@ -14,6 +14,7 @@
       "name": "history_count",
       "label": "History count",
       "type": "number",
+      "defaultValue": 15,
       "description": "The number of past data points to retain and display on the chart."
     },
     {
@@ -30,12 +31,17 @@
       "name": "font_size",
       "label": "Font Size",
       "type": "number",
+      "defaultValue": 24,
       "description": "The font size in pixels used for the chart label and value text."
     },
     {
       "name": "font_color",
       "label": "Font Color",
       "type": "color",
+      "defaultValue": {
+        "hex": "#FFFFFF",
+        "alpha": 1
+      },
       "description": "The color of the chart label and value text."
     },
     {
@@ -64,6 +70,7 @@
       "name": "yaxis_label_font_size",
       "label": "Font Size",
       "type": "number",
+      "defaultValue": 12,
       "description": "The font size in pixels used for the Y axis tick labels."
     },
     {
@@ -86,12 +93,17 @@
       "name": "line_color",
       "label": "Color",
       "type": "color",
+      "defaultValue": {
+        "hex": "#0F96C8",
+        "alpha": 1
+      },
       "description": "The color of the plotted line."
     },
     {
       "name": "line_width",
       "label": "Width",
       "type": "number",
+      "defaultValue": 3,
       "description": "The stroke width in pixels of the plotted line."
     },
     {
@@ -101,17 +113,116 @@
       "description": "The interpolation style used to draw the line between data points.",
       "options": [
         {
+          "icon": "md/MdTimeline",
           "value": "linear",
           "label": "Linear"
         },
         {
+          "icon": "md/MdShowChart",
           "value": "monotone",
           "label": "Monotone"
         },
         {
+          "icon": "md/MdGesture",
           "value": "natural",
           "label": "Natural"
         }
+      ],
+      "defaultValue": "linear"
+    }
+  ],
+  "layout": [
+    "metric",
+    "history_count",
+    {
+      "type": "fieldset",
+      "label": "Look & Feel",
+      "collapsible": true,
+      "children": [
+        "label",
+        "font_family",
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "column",
+              "span": "s-12",
+              "children": ["font_size"]
+            },
+            {
+              "type": "column",
+              "span": "s-12",
+              "children": ["font_color"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fieldset",
+      "label": "Y Axis",
+      "collapsible": true,
+      "collapsed": true,
+      "children": [
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "column",
+              "span": "s-12",
+              "children": ["min"]
+            },
+            {
+              "type": "column",
+              "span": "s-12",
+              "children": ["max"]
+            }
+          ]
+        },
+        "hide_yaxis",
+        {
+          "type": "row",
+          "hideIf": {
+            "field": "hide_yaxis",
+            "truthy": true
+          },
+          "children": [
+            {
+              "type": "column",
+              "span": "s-12",
+              "children": ["yaxis_label_font_size"]
+            },
+            {
+              "type": "column",
+              "span": "s-12",
+              "children": ["yaxis_label_space"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fieldset",
+      "label": "Line",
+      "collapsible": true,
+      "collapsed": true,
+      "children": [
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "column",
+              "span": "s-12",
+              "children": ["line_color"]
+            },
+            {
+              "type": "column",
+              "span": "s-12",
+              "children": ["line_width"]
+            }
+          ]
+        },
+        "line_curve"
       ]
     }
   ]

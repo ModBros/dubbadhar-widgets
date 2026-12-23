@@ -49,14 +49,15 @@ const BarChart: FunctionComponent = () => {
   })
   const maxValue = useNumberField({ field: 'max' })
 
-  const memo = useCallback((channelValue: ChannelValue) => {
-    return Math.round(parseFloat(channelValue.value?.value?.toString()))
+  const memo = useCallback((channelValue: ChannelValue | null) => {
+    return Math.round(parseFloat(channelValue?.value?.value?.toString() ?? '0'))
   }, [])
 
-  const { value, channelValue } = useMemoizedMetricField({
+  const { value: metricValue, channelValue } = useMemoizedMetricField({
     field: 'metric',
     memo
   })
+  const value = metricValue ?? 0
 
   const max = getMetricMaxValue(channelValue, maxValue)
   const { getColor } = useThresholds(color, max, false)

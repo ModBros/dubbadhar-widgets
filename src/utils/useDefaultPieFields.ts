@@ -14,7 +14,7 @@ import { ChannelValue } from '@modbros/dashboard-core'
 import { defaultBackColor, defaultFontColor } from './constants'
 import { isString } from 'lodash-es'
 
-export function useDefaultPieFields(defaultColor) {
+export function useDefaultPieFields(defaultColor: string) {
   const { width, height } = useItemSize()
 
   const format = useFormatMetricValue()
@@ -25,7 +25,7 @@ export function useDefaultPieFields(defaultColor) {
     field: 'font_color',
     defaultColor: defaultFontColor
   })
-  const fontFamily = useFontField({ field: 'font_family' })
+  const fontFamily = useFontField({ field: 'font_family' }) ?? undefined
 
   const label = useStringField({ field: 'label' })
   const hideLabel = useCheckboxField({ field: 'hide_label' })
@@ -38,17 +38,17 @@ export function useDefaultPieFields(defaultColor) {
   })
   const maxValue = useNumberField({ field: 'max' })
 
-  const memo = useCallback((channelValue: ChannelValue) => {
+  const memo = useCallback((channelValue: ChannelValue | null) => {
     const formattedValue = format(channelValue, {
       precision: Math.max(precision, 0),
       valueBasedPrecision: true
     })
 
-    if (!isString(formattedValue.value)) {
+    if (!isString(formattedValue?.value)) {
       return null
     }
 
-    return parseFloat(formattedValue.value.toString());
+    return parseFloat(formattedValue.value)
   }, [precision])
 
   const { value, channelValue } = useMemoizedMetricField({
@@ -66,12 +66,12 @@ export function useDefaultPieFields(defaultColor) {
     color,
     backColor,
     fontColor,
-    label: label || channelValue?.metric?.label,
+    label: label || (channelValue?.metric?.label ?? ''),
     hideLabel,
     hideUnit,
     fontFamily,
     max,
     radius,
-    value
+    value: value ?? 0
   }
 }

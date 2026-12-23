@@ -24,6 +24,7 @@
       "name": "precision",
       "label": "Precision",
       "type": "number",
+      "defaultValue": 2,
       "description": "The number of decimal places shown for the metric value displayed in the center of the donut."
     },
     {
@@ -36,13 +37,21 @@
       "name": "font_color",
       "label": "Font Color",
       "type": "color",
+      "defaultValue": {
+        "hex": "#FFFFFF",
+        "alpha": 1
+      },
       "description": "The color of the value and label text rendered inside the donut."
     },
     {
       "name": "label",
       "label": "Label",
       "type": "string",
-      "description": "A custom label displayed below the value inside the donut. Defaults to the metric name if left empty."
+      "description": "A custom label displayed below the value inside the donut. Defaults to the metric name if left empty.",
+      "hideIf": {
+        "field": "hide_label",
+        "truthy": true
+      }
     },
     {
       "name": "hide_label",
@@ -64,13 +73,27 @@
       "name": "color",
       "label": "Front Color",
       "type": "color",
+      "defaultValue": {
+        "hex": "#00FFFF",
+        "alpha": 1
+      },
       "description": "The color of the filled arc under normal conditions."
     },
     {
       "name": "back_color",
       "label": "Back Color",
       "type": "color",
+      "defaultValue": {
+        "hex": "#506e78",
+        "alpha": 1
+      },
       "description": "The color of the unfilled portion of the ring."
+    },
+    {
+      "name": "show_thresholds",
+      "label": "Thresholds",
+      "description": "Shows the settings to change the color of the arc once the value exceeds a warning or a critical threshold. Thresholds that are already set stay visible and active.",
+      "type": "checkbox"
     },
     {
       "label": "Warning",
@@ -105,6 +128,111 @@
       "label": "Color",
       "type": "color",
       "description": "The arc color used when the metric exceeds the critical threshold."
+    }
+  ],
+  "layout": [
+    "metric",
+    {
+      "type": "fieldset",
+      "label": "Look & feel",
+      "collapsible": true,
+      "children": [
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "column",
+              "span": "s-12",
+              "children": ["max"]
+            },
+            {
+              "type": "column",
+              "span": "s-12",
+              "children": ["precision"]
+            }
+          ]
+        },
+        "font_family",
+        "font_color",
+        "hide_label",
+        "label",
+        "hide_unit"
+      ]
+    },
+    {
+      "type": "fieldset",
+      "label": "Chart Colors & Thresholds",
+      "collapsible": true,
+      "collapsed": true,
+      "children": [
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "column",
+              "span": "s-12",
+              "children": ["color"]
+            },
+            {
+              "type": "column",
+              "span": "s-12",
+              "children": ["back_color"]
+            }
+          ]
+        },
+        "show_thresholds",
+        {
+          "type": "row",
+          "visibleIf": {
+            "any": [
+              {
+                "field": "show_thresholds",
+                "truthy": true
+              },
+              {
+                "field": "warning_threshold",
+                "set": true
+              },
+              {
+                "field": "warning_color",
+                "set": true
+              },
+              {
+                "field": "critical_threshold",
+                "set": true
+              },
+              {
+                "field": "critical_color",
+                "set": true
+              }
+            ]
+          },
+          "children": [
+            {
+              "type": "column",
+              "span": "s-12",
+              "children": [
+                {
+                  "type": "fieldset",
+                  "label": "Warning",
+                  "children": ["warning_threshold", "warning_color"]
+                }
+              ]
+            },
+            {
+              "type": "column",
+              "span": "s-12",
+              "children": [
+                {
+                  "type": "fieldset",
+                  "label": "Critical",
+                  "children": ["critical_threshold", "critical_color"]
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

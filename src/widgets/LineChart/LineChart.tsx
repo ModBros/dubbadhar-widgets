@@ -26,7 +26,6 @@ import {
 } from '../../utils/useMetricFieldHistory'
 import { scaleLinear } from 'd3-scale'
 import { extent } from 'd3-array'
-import { isNil } from 'lodash-es'
 import { defaultFontColor, defaultLineColor } from '../../utils/constants'
 import styled from 'styled-components'
 import { ChannelValue } from '@modbros/dashboard-core'
@@ -47,8 +46,8 @@ function getCurve(curve: string) {
 
 interface HeaderProps {
   channelValue: ChannelValue
-  label?: string
-  fontColor?: Color
+  label?: string | null
+  fontColor: Color
   fontSize?: number
   fontFamily?: string
 }
@@ -77,10 +76,10 @@ const Header = forwardRef<HTMLDivElement, HeaderProps>((props, ref) => {
   return (
     <StyledHeader ref={ref}>
       <span style={style}>
-        {label ? label : channelValue.metric.label} - {value.unit}
+        {label ? label : channelValue.metric.label} - {value?.unit}
       </span>
 
-      <span style={style}>{value.value}</span>
+      <span style={style}>{value?.value}</span>
     </StyledHeader>
   )
 })
@@ -117,7 +116,7 @@ const LineChart = () => {
     field: 'font_color',
     defaultColor: defaultFontColor
   })
-  const fontFamily = useFontField({ field: 'font_family' })
+  const fontFamily = useFontField({ field: 'font_family' }) ?? undefined
   const maxValue = useNumberField({ field: 'max' })
   const minValue = useNumberField({ field: 'min' })
   const lineWidth = useNumberField({ field: 'line_width', defaultValue: 3 })
@@ -144,20 +143,14 @@ const LineChart = () => {
 
   const getTimestamp = (d: TimedMetricValue) => d.timestamp
   const getValue = (d: TimedMetricValue) =>
-    parseFloat(d.channelValue.value.value.toString())
+    parseFloat(d.channelValue.value.value?.toString() ?? '')
 
-  const domain = extent(values, getValue)
-
-  if (!isNil(minValue)) {
-    domain[0] = parseFloat(minValue.toString())
-  }
-
-  if (!isNil(maxValue)) {
-    domain[1] = parseFloat(maxValue.toString())
-  }
-
-  domain[0] = Math.floor(domain[0])
-  domain[1] = Math.ceil(domain[1])
+  const [start, end] = extent(values, getTimestamp)
+  const [lineMin, lineMax] = extent(values, getValue)
+  const domain: [number, number] = [
+    Math.floor(minValue ?? lineMin ?? 0),
+    Math.ceil(maxValue ?? lineMax ?? 0)
+  ]
 
   const chartHeight = headerRef.current
     ? height - headerRef.current.clientHeight
@@ -165,7 +158,7 @@ const LineChart = () => {
 
   const timeScale = scaleLinear()
     .range([0, hideYAxis ? width : width - yaxisLabelSpace])
-    .domain(extent(values, getTimestamp))
+    .domain([start ?? 0, end ?? 0])
   const valueScale = scaleLinear()
     .range([hideYAxis ? chartHeight : chartHeight - yaxisLabelFontSize * 2, 0])
     .domain(domain)
@@ -195,6 +188,7 @@ const LineChart = () => {
             data={values}
             x={(d) => timeScale(getTimestamp(d)) ?? 0}
             y={(d) => valueScale(getValue(d)) ?? 0}
+            defined={(d) => !isNaN(getValue(d))}
           />
           {!hideYAxis && (
             <Axis.AxisLeft

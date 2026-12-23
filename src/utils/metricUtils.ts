@@ -3,12 +3,12 @@ import { Color, useColorField, useNumberField } from '@modbros/dashboard-sdk'
 import { defaultCriticalColor, defaultWarningColor } from './constants'
 
 export function getMetricMaxValue(
-  channelValue: ChannelValue,
-  maxValue?: number
+  channelValue: ChannelValue | null,
+  maxValue?: number | null
 ): number {
   const metricValue = channelValue?.value
   const metricStatistics = metricValue?.statistics
-  const value = parseFloat(metricValue?.value?.toString())
+  const value = parseFloat(metricValue?.value?.toString() ?? '0')
 
   return Math.max(
     maxValue ?? parseFloat(metricStatistics?.max?.toString() ?? '0'),

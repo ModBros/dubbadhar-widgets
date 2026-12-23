@@ -1,7 +1,6 @@
 import React, { FunctionComponent, PropsWithChildren } from 'react'
 import { Group, Shape } from '@visx/visx'
 import { Color, useItemSize } from '@modbros/dashboard-sdk'
-import { ProvidedProps } from '@visx/shape/lib/shapes/Pie'
 import { animated, to, useTransition } from 'react-spring'
 import { ChannelValue } from '@modbros/dashboard-core'
 
@@ -12,7 +11,7 @@ export interface PieData {
 }
 
 interface AnimatedArcProps {
-  pie: ProvidedProps<PieData>
+  pie: Shape.PieProvidedProps<PieData>
 }
 
 const AnimatedArc: FunctionComponent<AnimatedArcProps> = (props) => {
@@ -95,7 +94,7 @@ export const AnimatedPieChart = (
             pie.arcs.map((arc) => (
               <path
                 key={arc.index}
-                d={pie.path(arc)}
+                d={pie.path(arc) ?? undefined}
                 fill={backColor.toRgbaCss()}
               />
             ))

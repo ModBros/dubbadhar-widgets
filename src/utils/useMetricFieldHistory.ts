@@ -1,7 +1,6 @@
 import { BaseFieldHookProps, useMetricField } from '@modbros/dashboard-sdk'
 import { useRef } from 'react'
-import { ChannelValue, MetricValue } from '@modbros/dashboard-core'
-import { MetricUnit } from '@modbros/dashboard-core/types/service'
+import { ChannelValue, MetricUnit } from '@modbros/dashboard-core'
 
 interface UseMetricFieldHistoryProps extends BaseFieldHookProps {
   limit: number

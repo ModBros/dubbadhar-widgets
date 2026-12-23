@@ -28,13 +28,27 @@
       "name": "color",
       "label": "Color",
       "type": "color",
+      "defaultValue": {
+        "hex": "#00FFFF",
+        "alpha": 1
+      },
       "description": "The fill color of the bar under normal conditions."
     },
     {
       "name": "back_color",
       "label": "Back Color",
       "type": "color",
+      "defaultValue": {
+        "hex": "#506e78",
+        "alpha": 1
+      },
       "description": "The background color of the unfilled portion of the bar."
+    },
+    {
+      "name": "show_thresholds",
+      "label": "Thresholds",
+      "description": "Shows the settings to change the color of the bar once the value exceeds a warning or a critical threshold. Thresholds that are already set stay visible and active.",
+      "type": "checkbox"
     },
     {
       "label": "Warning",
@@ -69,6 +83,90 @@
       "label": "Color",
       "type": "color",
       "description": "The fill color of the bar when the metric exceeds the critical threshold."
+    }
+  ],
+  "layout": [
+    "metric",
+    {
+      "type": "fieldset",
+      "label": "Look & feel",
+      "collapsible": true,
+      "children": ["max"]
+    },
+    {
+      "type": "fieldset",
+      "label": "Colors & Thresholds",
+      "collapsible": true,
+      "collapsed": true,
+      "children": [
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "column",
+              "span": "s-12",
+              "children": ["color"]
+            },
+            {
+              "type": "column",
+              "span": "s-12",
+              "children": ["back_color"]
+            }
+          ]
+        },
+        "show_thresholds",
+        {
+          "type": "row",
+          "visibleIf": {
+            "any": [
+              {
+                "field": "show_thresholds",
+                "truthy": true
+              },
+              {
+                "field": "warning_threshold",
+                "set": true
+              },
+              {
+                "field": "warning_color",
+                "set": true
+              },
+              {
+                "field": "critical_threshold",
+                "set": true
+              },
+              {
+                "field": "critical_color",
+                "set": true
+              }
+            ]
+          },
+          "children": [
+            {
+              "type": "column",
+              "span": "s-12",
+              "children": [
+                {
+                  "type": "fieldset",
+                  "label": "Warning",
+                  "children": ["warning_threshold", "warning_color"]
+                }
+              ]
+            },
+            {
+              "type": "column",
+              "span": "s-12",
+              "children": [
+                {
+                  "type": "fieldset",
+                  "label": "Critical",
+                  "children": ["critical_threshold", "critical_color"]
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

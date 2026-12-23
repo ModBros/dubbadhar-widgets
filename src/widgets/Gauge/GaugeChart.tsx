@@ -77,7 +77,7 @@ const GaugeChart: FunctionComponent = () => {
           pie.arcs.map((arc) => (
             <path
               key={arc.index}
-              d={pie.path(arc)}
+              d={pie.path(arc) ?? undefined}
               fill={
                 [
                   color.toRgbaCss(),
